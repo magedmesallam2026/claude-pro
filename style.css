@@ -232,11 +232,42 @@ button { font-family: inherit; cursor: pointer; }
   background:
     radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.15), transparent 45%),
     linear-gradient(135deg, hsl(var(--hue, 218) 75% 18%), hsl(var(--hue, 218) 70% 38%));
+  overflow: hidden;   /* keeps the photo inside the rounded shape */
+}
+
+/* Random photo filling the image area (behind everything) */
+.card__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* fill the shape without stretching */
+  z-index: 0;
+  transition: transform 0.4s ease;
+}
+.card:hover .card__photo { transform: scale(1.05); }   /* gentle zoom on hover */
+
+/* Blue tint over the photo so the white title stays readable */
+.card__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(135deg,
+    hsl(var(--hue, 218) 75% 18% / 0.75),
+    hsl(var(--hue, 218) 70% 38% / 0.45));
+}
+
+/* Title text sits above the photo and tint */
+.card__image > span:not(.badge) {
+  position: relative;
+  z-index: 2;
 }
 
 /* Yellow "جديد" badge */
 .badge {
   position: absolute;
+  z-index: 2;          /* above the photo */
   top: 12px;
   right: 12px;
   background: var(--accent);
