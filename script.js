@@ -46,14 +46,9 @@ function escapeHTML(str) {
   }[ch]));
 }
 
-/* Random photo for each card, from the free service picsum.photos.
-   The "seed" gives every course its own photo, and the same photo
-   every time (so cards don't change while you search).
-   To use your own image later, return its path here instead. */
-function coursePhoto(course) {
-  const id = COURSES.indexOf(course);   // position in the full list, not the filtered one
-  return `https://picsum.photos/seed/nibras-${id}/640/400`;
-}
+/* One shared photo used on every card (path is relative to index.html).
+   To change it, replace the file in the "image" folder or edit this path. */
+const CARD_PHOTO = "image/image_for_all.jpg";
 
 /* ---------- 2. RENDER CARDS ----------
    Builds the HTML for a list of courses and puts it in the grid. */
@@ -64,7 +59,7 @@ function renderCourses(list) {
       <article class="card">
         <div class="card__image" style="--hue:${Number(course.hue) || 218}">
           <!-- Photo; if it fails to load (e.g. offline) it is removed and the gradient shows -->
-          <img class="card__photo" src="${coursePhoto(course)}" alt="" loading="lazy" onerror="this.remove()" />
+          <img class="card__photo" src="${CARD_PHOTO}" alt="" loading="lazy" onerror="this.remove()" />
           ${course.isNew ? '<span class="badge">جديد</span>' : ""}
           <span>${title}</span>
         </div>
